@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Critical Alert</title>
+    <style>
+        body {
+            background-color: black;
+            color: #00FF00;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            transition: background-color 0.5s ease;
+        }
+
+        #container {
+            width: 80%;
+            text-align: left;
+        }
+
+        .error-text {
+            color: red;
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .log-line {
+            margin: 5px 0;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        #countdown-display {
+            color: yellow;
+            font-size: 3rem;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background-color: #00FF00;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* পুরো স্ক্রিন কালো করার জন্য */
+        .blackout {
+            background-color: black !important;
+            color: black !important;
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div class="error-text" id="status-title">⚠️ WARNING: SYSTEM COMPROMISED ⚠️</div>
+        <div id="log"></div>
+        <span class="cursor" id="cursor"></span>
+        <div id="countdown-display"></div>
+    </div>
+
+    <script>
+        const logContainer = document.getElementById('log');
+        const countdownDisplay = document.getElementById('countdown-display');
+        const cursor = document.getElementById('cursor');
+        const statusTitle = document.getElementById('status-title');
+        
+        const messages = [
+            "> Initializing back door...",
+            "> Connection established to 192.168.1.104",
+            "> Bypassing Android Security Patch...",
+            "> Extracting personal credentials...",
+            "> Remote access granted: [ROOT_USER]",
+            "> Encrypting local storage...",
+            "> Sending data to remote server...",
+            "> Finalizing system override...",
+            "> HACK COMPLETE. PREPARING TERMINATION."
+        ];
+
+        let i = 0;
+        function showNextMessage() {
+            if (i < messages.length) {
+                const line = document.createElement('div');
+                line.className = 'log-line';
+                line.textContent = messages[i];
+                logContainer.appendChild(line);
+                i++;
+                setTimeout(showNextMessage, Math.random() * 800 + 400);
+            } else {
+                startCountdown();
+            }
+        }
+
+        function startCountdown() {
+            cursor.style.display = 'none';
+            statusTitle.textContent = "FATAL ERROR: SYSTEM SHUTDOWN IN";
+            countdownDisplay.style.display = 'block';
+            
+            let count = 10;
+            const timer = setInterval(() => {
+                countdownDisplay.textContent = count;
+                count--;
+                
+                if (count < 0) {
+                    clearInterval(timer);
+                    executeBlackout();
+                }
+            }, 1000);
+        }
+
+        function executeBlackout() {
+            // পুরো স্ক্রিন কালো করে দিবে এবং সব লেখা মুছে দিবে
+            document.body.classList.add('blackout');
+            document.getElementById('container').classList.add('hidden');
+        }
+
+        setTimeout(showNextMessage, 1000);
+    </script>
+</body>
+</html>
